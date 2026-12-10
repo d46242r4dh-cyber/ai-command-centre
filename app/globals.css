@@ -26,6 +26,7 @@
   --bad: #c43f3b;
   --sky: #1c7ba0;
   --violet: #6550c8;
+  --chart: #b87a0c; /* bar colour, checked for contrast on white */
   --shadow: 0 1px 2px rgba(20, 25, 39, 0.05), 0 8px 24px -12px rgba(20, 25, 39, 0.12);
 }
 
@@ -45,6 +46,7 @@
   --bad: #f07672;
   --sky: #7cc8e2;
   --violet: #ab9ef2;
+  --chart: #c78b1c; /* bar colour, checked for contrast on the dark surface */
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.6);
 }
 
@@ -65,6 +67,7 @@
   --color-bad: var(--bad);
   --color-sky: var(--sky);
   --color-violet: var(--violet);
+  --color-chart: var(--chart);
   --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Onest Variable", ui-sans-serif, sans-serif;
   --shadow-panel: var(--shadow);
