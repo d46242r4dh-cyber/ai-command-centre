@@ -1,13 +1,16 @@
 import { PageHeader } from "@/components/ui/page-header";
-import { Panel } from "@/components/ui/panel";
+import { Ready } from "@/components/ui/ready";
+import { NotesView } from "@/components/notes/notes-view";
 
 export const metadata = { title: "Notes · Command Centre" };
 
-export default function Page() {
+export default function NotesPage() {
   return (
     <>
-      <PageHeader title="Notes" description="Coming in a later stage." />
-      <Panel className="h-64" />
+      <PageHeader title="Notes" description="Ideas, lists and anything worth remembering." />
+      <Ready>
+        <NotesView />
+      </Ready>
     </>
   );
 }
