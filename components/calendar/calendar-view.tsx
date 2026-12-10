@@ -63,7 +63,7 @@ export function CalendarView() {
   const dayTasks = tasks.filter((t) => t.due === selected);
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <Panel className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">
           <h2 className="mr-auto font-display text-xl font-semibold tracking-tight">

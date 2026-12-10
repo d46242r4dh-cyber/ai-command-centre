@@ -29,7 +29,7 @@ export function GoalsView() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Panel className="grid grid-cols-2">
           {stats.map((s, i) => (
             <div key={s.label} className={`p-5 ${i % 2 === 0 ? "border-r border-line" : ""} ${i < 2 ? "border-b border-line" : ""}`}>
@@ -55,7 +55,7 @@ export function GoalsView() {
           <EmptyState icon={Target} title="Set your first goal" hint="Break it into milestones and watch the progress ring fill up." action={<Button variant="primary" onClick={() => setOpen(true)}><Plus size={16} /> New goal</Button>} />
         </Panel>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.id} goal={g} />
           ))}

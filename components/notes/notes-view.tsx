@@ -35,7 +35,7 @@ export function NotesView() {
   }
 
   return (
-    <div className="grid gap-4 lg:h-[calc(100dvh-220px)] lg:min-h-[520px] lg:grid-cols-[320px_1fr]">
+    <div className="grid grid-cols-1 gap-4 lg:h-[calc(100dvh-220px)] lg:min-h-[520px] lg:grid-cols-[320px_minmax(0,1fr)]">
       {/* List of notes */}
       <Panel className={cn("flex min-h-0 flex-col overflow-hidden", mobileEditing && "hidden lg:flex")}>
         <div className="flex gap-2 border-b border-line p-3">

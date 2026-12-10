@@ -1,15 +1,11 @@
-import { PageHeader } from "@/components/ui/page-header";
-import { Panel } from "@/components/ui/panel";
+import { Ready } from "@/components/ui/ready";
+import { HomeView } from "@/components/home/home-view";
 
+// The home dashboard: a summary of everything in one place.
 export default function Home() {
   return (
-    <>
-      <PageHeader title="Home" description="Your dashboard will live here." />
-      <div className="grid gap-4 md:grid-cols-3">
-        <Panel className="h-40" />
-        <Panel className="h-40" />
-        <Panel className="h-40" />
-      </div>
-    </>
+    <Ready>
+      <HomeView />
+    </Ready>
   );
 }
