@@ -1,13 +1,16 @@
 import { PageHeader } from "@/components/ui/page-header";
-import { Panel } from "@/components/ui/panel";
+import { Ready } from "@/components/ui/ready";
+import { TasksView } from "@/components/tasks/tasks-view";
 
 export const metadata = { title: "Tasks · Command Centre" };
 
-export default function Page() {
+export default function TasksPage() {
   return (
     <>
-      <PageHeader title="Tasks" description="Coming in a later stage." />
-      <Panel className="h-64" />
+      <PageHeader title="Tasks" description="Everything you need to get done, sorted by when it's due." />
+      <Ready>
+        <TasksView />
+      </Ready>
     </>
   );
 }
