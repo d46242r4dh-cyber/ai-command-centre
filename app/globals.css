@@ -1,26 +1,144 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/onest";
 
+/* "dark:" classes apply whenever <html> has the "dark" class (set by next-themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  DESIGN TOKENS
+  Every colour in the app comes from this list. Change a value here and the
+  whole app updates. Light theme first, dark theme below it.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --raised: #f6f8fb;
+  --line: #dde2eb;
+  --ink: #141927;
+  --muted: #566078;
+  --faint: #8a93a8;
+  --accent: #f2b544; /* signal amber: used for fills */
+  --accent-ink: #231703; /* text placed on top of amber */
+  --accent-text: #8f5c06; /* amber used as text colour */
+  --accent-soft: rgba(242, 181, 68, 0.18);
+  --good: #1d8457;
+  --bad: #c43f3b;
+  --sky: #1c7ba0;
+  --violet: #6550c8;
+  --shadow: 0 1px 2px rgba(20, 25, 39, 0.05), 0 8px 24px -12px rgba(20, 25, 39, 0.12);
 }
 
+.dark {
+  --bg: #0c111d;
+  --surface: #131a29;
+  --raised: #1a2233;
+  --line: #253048;
+  --ink: #e8ebf3;
+  --muted: #929bb1;
+  --faint: #5d6782;
+  --accent: #f2b544;
+  --accent-ink: #1d1404;
+  --accent-text: #f4c060;
+  --accent-soft: rgba(242, 181, 68, 0.13);
+  --good: #5cc795;
+  --bad: #f07672;
+  --sky: #7cc8e2;
+  --violet: #ab9ef2;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Makes the tokens usable as Tailwind classes, e.g. bg-surface, text-muted, border-line */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-sky: var(--sky);
+  --color-violet: var(--violet);
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Onest Variable", ui-sans-serif, sans-serif;
+  --shadow-panel: var(--shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Numbers line up neatly in columns */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clear keyboard focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-pop {
+  animation: pop 0.18s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
