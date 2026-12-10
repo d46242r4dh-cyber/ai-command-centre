@@ -1,13 +1,12 @@
-import { PageHeader } from "@/components/ui/page-header";
-import { Panel } from "@/components/ui/panel";
+import { Ready } from "@/components/ui/ready";
+import { AssistantView } from "@/components/assistant/assistant-view";
 
 export const metadata = { title: "Assistant · Command Centre" };
 
-export default function Page() {
+export default function AssistantPage() {
   return (
-    <>
-      <PageHeader title="Assistant" description="Coming in a later stage." />
-      <Panel className="h-64" />
-    </>
+    <Ready>
+      <AssistantView />
+    </Ready>
   );
 }
